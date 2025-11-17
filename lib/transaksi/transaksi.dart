@@ -85,7 +85,7 @@ class _TransaksiState extends State<Transaksi> {
             builder: (val) {
               int b = 0;
               val.beli.forEach((item) {
-                b += item['totharga'];
+                b += (item['totharga'] as num).toInt();
               });
               return val.beli.isNotEmpty || val.beli.length > 0
                   ? InkWell(

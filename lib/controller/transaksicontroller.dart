@@ -6,7 +6,7 @@ class TransaksiController extends GetxController {
   CollectionReference dbtransaksi =
       FirebaseFirestore.instance.collection('transaksi');
 
-  addtransaksi({var data, int bayar}) async {
+  addtransaksi({var data, required bayar}) async {
     await dbtransaksi.add({
       'data': data,
       'bayar': bayar,
@@ -16,7 +16,7 @@ class TransaksiController extends GetxController {
     update();
   }
 
-  Stream<QuerySnapshot> gettransaksi() {
+ void gettransaksi() {
     transaksi.clear();
     dbtransaksi
         .orderBy('tgl', descending: true)

@@ -17,20 +17,20 @@ class Getbarang extends GetxController {
     update();
   }
 
-  hapusbeli({int i}) {
+  hapusbeli({required int i}) {
     beli.removeAt(i);
     print(beli);
     update();
   }
 
   addbeli(
-      {String kode,
-      String nama,
-      int harga,
-      int jumlah,
-      String id,
-      int jumlahbeli,
-      int tot}) {
+      {required String kode,
+      required String nama,
+      required int harga,
+      required int jumlah,
+      required String id,
+      required int jumlahbeli,
+      required int tot}) {
     beli.add({
       'idb': id,
       'kode': kode,
@@ -45,7 +45,7 @@ class Getbarang extends GetxController {
     update();
   }
 
-  cari({String cari}) async {
+  cari({required String cari}) async {
     temu = barang
         .where(
           (element) => element.toString().contains(
@@ -56,7 +56,7 @@ class Getbarang extends GetxController {
     update();
   }
 
-  Stream<QuerySnapshot> getbarang() {
+ void getbarang() {
     barang.clear();
     dbbarang
         .orderBy('tgl', descending: true)
@@ -84,7 +84,7 @@ class Getbarang extends GetxController {
     update();
   }
 
-  addbarang({String bar, String nama, int harga, int jumlah}) async {
+  addbarang({required String bar, required String nama, required int harga, required int jumlah}) async {
     await dbbarang.add({
       'bar': bar,
       'nama': nama,
@@ -95,7 +95,7 @@ class Getbarang extends GetxController {
     update();
   }
 
-  editbarang({String id, String nama, int harga, int stock}) async {
+  editbarang({required String id, required String nama, required int harga, required int stock}) async {
     await dbbarang.doc(id).update({
       'nama': nama,
       'harga': harga,
@@ -104,7 +104,7 @@ class Getbarang extends GetxController {
     update();
   }
 
-  deletbarang({String id, String nama}) async {
+  deletbarang({required String id, required String nama}) async {
     await dbbarang.doc(id).delete();
     Get.rawSnackbar(
       margin: EdgeInsets.all(15),

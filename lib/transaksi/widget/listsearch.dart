@@ -15,14 +15,14 @@ class ListSearch extends StatefulWidget {
   final int i;
   final int jumbel;
   ListSearch(
-      {this.id,
-      this.kode,
-      this.nama,
-      this.harga,
-      this.stock,
-      this.x,
-      this.i,
-      this.jumbel});
+      {required this.id,
+      required this.kode,
+      required this.nama,
+      required this.harga,
+      required this.stock,
+      required this.x,
+      required this.i,
+      required this.jumbel});
   @override
   _ListSearchState createState() => _ListSearchState();
 }
@@ -56,7 +56,7 @@ class _ListSearchState extends State<ListSearch> {
           decoration: InputDecoration(
             suffixIcon: InkWell(
                 onTap: () {
-                  if (Get.isBottomSheetOpen) Get.back();
+                  if (Get.isBottomSheetOpen == true) Get.back();
 
                   b.addbeli(
                     id: widget.id,
@@ -64,8 +64,8 @@ class _ListSearchState extends State<ListSearch> {
                     nama: widget.nama,
                     harga: widget.harga,
                     jumlah: widget.stock,
-                    jumlahbeli: int.tryParse(jumbel.text),
-                    tot: widget.harga * int.tryParse(jumbel.text),
+                    jumlahbeli: int.tryParse(jumbel.text)?? 0,
+                    tot: widget.harga * (int.tryParse(jumbel.text) ?? 0),
                   );
                 },
                 child: Icon(Icons.send, color: Colors.black)),

@@ -4,7 +4,6 @@ import 'package:cashier/barang/widget/totalup.dart';
 import 'package:cashier/controller/barangcontroller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:keyboard_visibility/keyboard_visibility.dart';
 // import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
 
 class Barang extends StatefulWidget {
@@ -18,13 +17,7 @@ class _BarangState extends State<Barang> {
   @override
   void initState() {
     super.initState();
-    KeyboardVisibilityNotification().addNewListener(
-      onChange: (bool visible) {
-        setState(() {
-          flo = visible;
-        });
-      },
-    );
+    // var keyboardVisibilityController = KeyboardVisibilityController();
   }
 
   @override

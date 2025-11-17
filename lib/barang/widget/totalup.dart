@@ -15,7 +15,8 @@ class _TotalUpState extends State<TotalUp> {
       builder: (val) {
         int b = 0;
         val.barang.forEach((item) {
-          b += item['data']['jumlah'];
+          b += (item['data']['jumlah'] as num)
+              .toInt(); // Tambahkan (item as num).toInt()
         });
         return Row(
           children: [
@@ -26,24 +27,16 @@ class _TotalUpState extends State<TotalUp> {
                 children: [
                   Text(
                     "Jenis barang",
-                    style: TextStyle(
-                      fontSize: 16,
-                      color: Colors.black54,
-                    ),
+                    style: TextStyle(fontSize: 16, color: Colors.black54),
                   ),
                   Text(
                     val.barang.length.toString(),
-                    style: TextStyle(
-                      fontSize: 30,
-                      color: Colors.blueAccent,
-                    ),
+                    style: TextStyle(fontSize: 30, color: Colors.blueAccent),
                   ),
                 ],
               ),
             ),
-            SizedBox(
-              width: 30,
-            ),
+            SizedBox(width: 30),
             Container(
               padding: EdgeInsets.all(15),
               child: Column(
@@ -51,17 +44,11 @@ class _TotalUpState extends State<TotalUp> {
                 children: [
                   Text(
                     "Jumlah stock",
-                    style: TextStyle(
-                      fontSize: 16,
-                      color: Colors.black54,
-                    ),
+                    style: TextStyle(fontSize: 16, color: Colors.black54),
                   ),
                   Text(
                     b.toString(),
-                    style: TextStyle(
-                      fontSize: 30,
-                      color: Colors.green,
-                    ),
+                    style: TextStyle(fontSize: 30, color: Colors.green),
                   ),
                 ],
               ),

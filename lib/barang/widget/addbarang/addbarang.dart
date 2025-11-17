@@ -15,19 +15,19 @@ class _AddBaranGState extends State<AddBaranG> {
   TextEditingController nama = TextEditingController();
   TextEditingController harga = TextEditingController();
   TextEditingController jumlah = TextEditingController();
-  String barcode;
+  String? barcode;
   Getbarang b = Get.put(Getbarang());
 
   _scan() async {
     barcode = await scanner.scan();
     setState(() {
-      kodebar.text = barcode;
+      kodebar.text = barcode?.toString() ?? "";//TODO
     });
 
     print(barcode);
   }
 
-  Widget sc({String hint, TextEditingController c, TextInputType tp}) {
+  Widget sc({required hint, required TextEditingController c, required TextInputType tp}) {
     return Container(
       height: 40,
       padding: EdgeInsets.only(left: 15, right: 0, bottom: 1),
@@ -115,10 +115,10 @@ class _AddBaranGState extends State<AddBaranG> {
                       b.addbarang(
                         bar: kodebar.text,
                         nama: nama.text,
-                        harga: int.tryParse(harga.text),
-                        jumlah: int.tryParse(jumlah.text),
+                        harga: int.tryParse(harga.text)??0,
+                        jumlah: int.tryParse(jumlah.text)??0,
                       );
-                      if (Get.isBottomSheetOpen) Get.back();
+                      if (Get.isBottomSheetOpen == true) Get.back();
                     },
                     child: Icon(
                       Icons.save_outlined,

@@ -36,7 +36,11 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         fontFamily: "m",
         primaryColor: Colors.black,
-        accentColor: Colors.black,
+        colorScheme: ColorScheme.fromSwatch(
+          primarySwatch: Colors.blue, // Tetapkan warna utama
+        ).copyWith(
+          secondary: Colors.black, // Ini adalah pengganti modern untuk accentColor.
+        ),
       ),
       debugShowCheckedModeBanner: false,
       color: Colors.grey.shade100,

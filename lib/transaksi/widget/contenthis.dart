@@ -4,7 +4,7 @@ import 'package:intl/intl.dart';
 
 class ContentHis extends StatefulWidget {
   final Map a;
-  ContentHis({this.a});
+  ContentHis({required this.a});
   @override
   _ContentHisState createState() => _ContentHisState();
 }
@@ -19,7 +19,9 @@ class _ContentHisState extends State<ContentHis> {
         fontFamily: 'm',
       ).copyWith(
         dividerColor: Colors.transparent,
-        accentColor: !x ? Colors.black : Colors.white,
+        colorScheme: Theme.of(context).colorScheme.copyWith(
+          secondary: !x ? Colors.black : Colors.white,
+        ),
 
         // focusColor: Colors.black,
         // primaryColor: Colors.black,

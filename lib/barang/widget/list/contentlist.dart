@@ -11,7 +11,7 @@ class Expa extends StatefulWidget {
   final String nama;
   final int harga;
   final int stock;
-  Expa({this.id, this.kode, this.nama, this.harga, this.stock});
+  Expa({required this.id, required this.kode, required this.nama, required this.harga, required this.stock});
   @override
   _ExpaState createState() => _ExpaState();
 }
@@ -31,37 +31,29 @@ class _ExpaState extends State<Expa> {
   @override
   Widget build(BuildContext context) {
     return Slidable(
-      actionPane: SlidableDrawerActionPane(),
-      actions: [
-        IconSlideAction(
-          caption: 'Hapus',
-          color: Colors.transparent,
-          icon: Icons.delete_outline_rounded,
-          foregroundColor: Colors.black,
-          onTap: () {
-            b.deletbarang(id: widget.id, nama: widget.nama);
-          },
-        ),
-      ],
-      secondaryActions: [
-        IconSlideAction(
-          caption: 'Hapus',
-          color: Colors.transparent,
-          icon: Icons.delete_outline_rounded,
-          foregroundColor: Colors.black,
-          onTap: () {
-            b.deletbarang(id: widget.id, nama: widget.nama);
-          },
-        ),
-      ],
+      startActionPane: ActionPane(
+        motion: const DrawerMotion(),
+        children: [
+          SlidableAction(
+            label: 'Hapus',
+            backgroundColor: Colors.transparent,
+            icon: Icons.delete_outline_rounded,
+            foregroundColor: Colors.black,
+            onPressed: (context) {
+              b.deletbarang(id: widget.id, nama: widget.nama);
+            },
+          ),
+        ],
+      ),
 
       // actionExtentRatio: 0.25,
       child: Theme(
         data: ThemeData(fontFamily: 'm').copyWith(
           dividerColor: Colors.transparent,
-          accentColor: Colors.black,
-          focusColor: Colors.black,
-          primaryColor: Colors.black,
+          // Ganti accentColor dengan colorScheme.secondary
+          colorScheme: Theme.of(context).colorScheme.copyWith(
+            secondary: Color.fromRGBO(240, 240, 240, 1),
+          ),
         ),
         child: ExpansionTile(
           tilePadding: EdgeInsets.fromLTRB(15, 15, 15, 15),
@@ -325,8 +317,8 @@ class _ExpaState extends State<Expa> {
                   b.editbarang(
                     id: widget.id,
                     nama: nama.text,
-                    harga: int.tryParse(harga.text),
-                    stock: int.tryParse(stock.text),
+                    harga: int.tryParse(harga.text)?? 0,
+                    stock: int.tryParse(stock.text)?? 0,
                   );
                 },
                 child: Container(

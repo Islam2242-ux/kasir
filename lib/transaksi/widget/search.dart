@@ -14,12 +14,12 @@ class Search extends StatefulWidget {
 class _SearchState extends State<Search> {
   Getbarang b = Get.put(Getbarang());
   TextEditingController barang = TextEditingController();
-  String barcode;
+  String? barcode;
   _scan() async {
     barcode = await scanner.scan();
     setState(() {
-      barang.text = barcode;
-      b.cari(cari: barcode);
+      barang.text = barcode?.toString() ?? "";
+      b.cari(cari: barcode?.toString() ?? "");
     });
 
     print(barcode);
@@ -40,14 +40,13 @@ class _SearchState extends State<Search> {
           });
         },
         cursorColor: Colors.black,
-        style: TextStyle(
-          fontSize: 13,
-        ),
+        style: TextStyle(fontSize: 13),
         controller: barang,
         decoration: InputDecoration(
           suffixIcon: InkWell(
-              onTap: _scan,
-              child: Icon(Icons.qr_code_outlined, color: Colors.black)),
+            onTap: _scan,
+            child: Icon(Icons.qr_code_outlined, color: Colors.black),
+          ),
           hintText: "Cari barang",
           border: InputBorder.none,
         ),
@@ -58,10 +57,10 @@ class _SearchState extends State<Search> {
   @override
   Widget build(BuildContext context) {
     return WillPopScope(
-      onWillPop: () {
+      onWillPop: () async {
         b.temu.clear();
-
         Get.back();
+        return true; // Kembali ke halaman sebelumnya diperbolehkan
       },
       child: GestureDetector(
         onTap: () {
@@ -95,11 +94,12 @@ class _SearchState extends State<Search> {
                               stock: a['data']['jumlah'],
                               x: false,
                               i: 0,
+                              jumbel: 0,
                             ),
                         ],
                       );
                     },
-                  )
+                  ),
                 ],
               ),
             ),
